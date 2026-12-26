@@ -25,7 +25,7 @@
     "tests-start-ui": "vitest --ui",
     "tests-start-coverage": "vitest run --coverage",
     "DOCUMENTATION  ---------------------------------------------": "",
-    "documentation-build": "typedoc --options typedoc.json",
+    "documentation-build": "node --import ./scripts/typedoc-minimatch-compat.mjs ./node_modules/typedoc/bin/typedoc --options typedoc.json",
     "DEPLOYMENT ( Order of commands matters ) -------------------": "",
     "client-publish": "npm run client-build && npm run documentation-build && gh-pages -d dist",
     "CI/CD  -----------------------------------------------------": "",
@@ -42,12 +42,12 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.8",
     "@testing-library/react": "^16.0.0",
-    "@types/node": "^20.11.16",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",
-    "eslint": "^8.57.0",
+    "eslint": "^9.39.5",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-prettier": "^5.2.1",
@@ -55,8 +55,9 @@
     "gh-pages": "^6.1.1",
     "globals": "^13.24.0",
     "jsdom": "^24.1.1",
+    "minimatch": "11.0.27",
     "prettier": "^3.3.3",
-    "typedoc": "^0.26.5",
+    "typedoc": "^0.28.20",
     "typescript": "^5.3.3",
     "undici": "^6.29.1",
     "vite": "^7.3.7",
@@ -67,6 +68,9 @@
     "node": "^22.12.0 || >=24.0.0"
   },
   "overrides": {
-    "minimatch@9.0.3": "9.0.9"
+    "cross-spawn": "7.1.2",
+    "typedoc": {
+      "minimatch": "11.0.27"
+    }
   }
 }

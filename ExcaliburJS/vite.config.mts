@@ -2,11 +2,12 @@
 import { defineConfig } from 'vite';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import glob from 'glob';
+import { globSync } from 'node:fs';
 import { UserConfig as VitestUserConfig } from 'vitest/config';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const sourceFiles = (pattern: string) => globSync(pattern).map(file => './' + file.replaceAll('\\', '/').replace(/^\.\//, '')).sort();
 
 interface UserConfig extends VitestUserConfig {
   test: {
@@ -37,8 +38,8 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['excalibur'],
-          'game-core': glob.sync('./src/scripts/client/core/**/*.ts'),
-          'mini-arcade': glob.sync('./src/scripts/client/projects/miniArcade/**/*.ts'),
+          'game-core': sourceFiles('./src/scripts/client/core/**/*.ts'),
+          'mini-arcade': sourceFiles('./src/scripts/client/projects/miniArcade/**/*.ts'),
         },
       },
     },
